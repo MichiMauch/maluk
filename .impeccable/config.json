@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/GameSection.tsx"
+        ],
+        "createdAt": "2026-11-29T08:18:12.350Z",
+        "reason": "user confirmed: Farbverlauf in den Titeln bleibt wie live (2026-11-29)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/Hero.tsx"
+        ],
+        "createdAt": "2026-11-29T08:18:28.710Z",
+        "reason": "user confirmed: Farbverlauf in den Titeln bleibt wie live (2026-11-29)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/SponsorModal.tsx"
+        ],
+        "createdAt": "2026-11-29T08:18:28.725Z",
+        "reason": "user confirmed: Farbverlauf in den Titeln bleibt wie live (2026-11-29)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/Club100Section.tsx"
+        ],
+        "createdAt": "2026-11-29T08:18:28.741Z",
+        "reason": "user confirmed: Farbverlauf in den Titeln bleibt wie live (2026-11-29)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/ui/SectionTitle.tsx"
+        ],
+        "createdAt": "2026-11-29T08:18:28.755Z",
+        "reason": "user confirmed: Farbverlauf in den Titeln bleibt wie live (2026-11-29)"
+      }
+    ]
+  }
+}

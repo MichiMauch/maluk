@@ -15,7 +15,7 @@ const SUMMARY = `Am 28. Juni stand für mich das 57. Bergrennen Reitnau im Aarga
 
 Mein klares Ziel war es, die Minutengrenze zu unterbieten. Im ersten Training tastete ich mich mit 1:01.96 heran, im zweiten Training lag ich mit 1:00.60 schon deutlich näher dran. Die Marke war zum Greifen nah.
 
-Dann die Rennläufe: Im ersten Lauf drückte ich die Zeit auf 1:00.09 — neun lächerliche Hundertstel über der Minute! So nah und doch nicht ganz drüber. Im zweiten Lauf legte ich mit 1:00.25 nochmals einen sauberen Lauf hin, aber die magische Null vor dem Komma blieb mir an diesem Tag verwehrt. Ärgerlich knapp, aber Reitnau ist eben kein Streckenprofil, das man geschenkt bekommt.
+Dann die Rennläufe: Im ersten Lauf drückte ich die Zeit auf 1:00.09 — neun lächerliche Hundertstel über der Minute! So nah und doch nicht ganz drunter. Im zweiten Lauf legte ich mit 1:00.25 nochmals einen sauberen Lauf hin, aber die ersehnte Zeit mit der Null vorne — eine 0:59 statt der 1:00 — blieb mir an diesem Tag verwehrt. Ärgerlich knapp, aber Reitnau ist eben kein Streckenprofil, das man geschenkt bekommt.
 
 Am Ende sprang in der Kategorie Interswiss bis 2 Liter Rang 6 von 22 heraus, und in der Tagesrangliste klassierte ich mich auf Rang 39 von 139 national lizenzierten Teilnehmern. Ein solides Resultat, auch wenn die Minute selbst um Haaresbreite stehen blieb.
 
