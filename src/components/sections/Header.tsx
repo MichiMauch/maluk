@@ -24,6 +24,8 @@ export function Header() {
   // Auto-open ticker modal on first visit when live
   useEffect(() => {
     if (isLive && !sessionStorage.getItem("ticker-auto-opened")) {
+      // Depends on sessionStorage, which is only readable after mount
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTickerOpen(true);
       sessionStorage.setItem("ticker-auto-opened", "1");
     }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Modal, MaterialIcon, MessageIcon } from "@/components/ui";
 import { trackEvent } from "@/lib/tracking";
@@ -48,7 +48,7 @@ export function LiveTickerModal({ open, onClose }: LiveTickerModalProps) {
   const [raceName, setRaceName] = useState<string | null>(null);
   const [tickerSponsor, setTickerSponsor] = useState<{ name: string; logo: string | null; website: string | null; tier: string } | null>(null);
   const [loading, setLoading] = useState(true);
-  const [hasTracked, setHasTracked] = useState(false);
+  const hasTracked = useRef(false);
 
   const fetchTicker = useCallback(async () => {
     try {
@@ -70,17 +70,20 @@ export function LiveTickerModal({ open, onClose }: LiveTickerModalProps) {
   // Only poll when modal is open
   useEffect(() => {
     if (!open) return;
-    fetchTicker();
-    const interval = setInterval(fetchTicker, POLL_INTERVAL);
+    const poll = async () => {
+      await fetchTicker();
+    };
+    poll();
+    const interval = setInterval(poll, POLL_INTERVAL);
     return () => clearInterval(interval);
   }, [open, fetchTicker]);
 
   useEffect(() => {
-    if (open && messages.length > 0 && !hasTracked) {
+    if (open && messages.length > 0 && !hasTracked.current) {
       trackEvent("Ticker", "View");
-      setHasTracked(true);
+      hasTracked.current = true;
     }
-  }, [open, messages, hasTracked]);
+  }, [open, messages]);
 
   return (
     <Modal open={open} onClose={onClose}>

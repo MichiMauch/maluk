@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { MaterialIcon } from "./MaterialIcon";
 
@@ -69,9 +69,15 @@ function ModalContent({ open, onClose, children }: ModalProps) {
   );
 }
 
+const subscribeNoop = () => () => {};
+
 export function Modal(props: ModalProps) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // false during SSR/hydration, true on the client — document.body exists then
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
   if (!mounted) return null;
   return createPortal(<ModalContent {...props} />, document.body);
 }

@@ -386,7 +386,10 @@ export function RaceCalendar() {
   }, []);
 
   useEffect(() => {
-    checkRecaps();
+    const run = async () => {
+      await checkRecaps();
+    };
+    run();
   }, [checkRecaps]);
 
   return (

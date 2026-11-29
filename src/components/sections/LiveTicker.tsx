@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MaterialIcon, MessageIcon } from "@/components/ui";
 import { trackEvent } from "@/lib/tracking";
@@ -41,7 +41,7 @@ export function LiveTicker() {
   const [messages, setMessages] = useState<TickerMessage[]>([]);
   const [status, setStatus] = useState<RaceStatus | null>(null);
   const [loading, setLoading] = useState(true);
-  const [hasTracked, setHasTracked] = useState(false);
+  const hasTracked = useRef(false);
 
   const fetchTicker = useCallback(async () => {
     try {
@@ -59,18 +59,21 @@ export function LiveTicker() {
   }, []);
 
   useEffect(() => {
-    fetchTicker();
-    const interval = setInterval(fetchTicker, POLL_INTERVAL);
+    const poll = async () => {
+      await fetchTicker();
+    };
+    poll();
+    const interval = setInterval(poll, POLL_INTERVAL);
     return () => clearInterval(interval);
   }, [fetchTicker]);
 
   // Track first view
   useEffect(() => {
-    if (messages.length > 0 && !hasTracked) {
+    if (messages.length > 0 && !hasTracked.current) {
       trackEvent("Ticker", "View");
-      setHasTracked(true);
+      hasTracked.current = true;
     }
-  }, [messages, hasTracked]);
+  }, [messages]);
 
   // Don't render section if no messages
   if (!loading && messages.length === 0) return null;

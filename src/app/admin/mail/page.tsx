@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { useRouter } from "next/navigation";
 
 interface MailEntry {
   id: number;
@@ -10,6 +11,7 @@ interface MailEntry {
 }
 
 export default function AdminMailPage() {
+  const router = useRouter();
   const [entries, setEntries] = useState<MailEntry[]>([]);
   const [newEmail, setNewEmail] = useState("");
   const [newName, setNewName] = useState("");
@@ -22,7 +24,7 @@ export default function AdminMailPage() {
     try {
       const res = await fetch("/api/admin/mail");
       if (res.status === 401) {
-        window.location.href = "/admin/login?redirect=/admin/mail";
+        router.replace("/admin/login?redirect=/admin/mail");
         return;
       }
       const data = await res.json();
@@ -32,10 +34,13 @@ export default function AdminMailPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
-    loadEntries();
+    const run = async () => {
+      await loadEntries();
+    };
+    run();
   }, [loadEntries]);
 
   async function handleAdd(e: React.FormEvent) {
@@ -111,7 +116,7 @@ export default function AdminMailPage() {
 
   async function handleLogout() {
     await fetch("/api/admin/auth", { method: "DELETE" });
-    window.location.href = "/admin/login";
+    router.push("/admin/login");
   }
 
   const styles = {

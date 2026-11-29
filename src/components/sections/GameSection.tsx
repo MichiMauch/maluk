@@ -57,7 +57,10 @@ export function GameSection() {
   }, []);
 
   useEffect(() => {
-    fetchLeaderboard();
+    const run = async () => {
+      await fetchLeaderboard();
+    };
+    run();
   }, [fetchLeaderboard]);
 
   const handleGameStart = async () => {

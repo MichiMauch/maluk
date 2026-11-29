@@ -32,7 +32,10 @@ export function useTickerStatus(): TickerStatus {
 
   // Single check on mount — no polling
   useEffect(() => {
-    refresh();
+    const run = async () => {
+      await refresh();
+    };
+    run();
   }, [refresh]);
 
   return {

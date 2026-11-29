@@ -8,7 +8,6 @@ import { SectionTitle } from "@/components/ui";
 import {
   galleryImages,
   categoryLabels,
-  type GalleryImage,
   type GalleryCategory,
 } from "@/data/gallery";
 import { trackEvent } from "@/lib/tracking";

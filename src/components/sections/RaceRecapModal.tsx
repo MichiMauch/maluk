@@ -134,25 +134,39 @@ function MediaLightbox({
 }
 
 export function RaceRecapModal({ open, onClose, raceSlug, raceName }: RaceRecapModalProps) {
-  const [messages, setMessages] = useState<TickerMessage[]>([]);
-  const [summary, setSummary] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  // Keyed by race slug so a recap of another race is never shown while loading
+  const [recap, setRecap] = useState<{
+    slug: string;
+    messages: TickerMessage[];
+    summary: string | null;
+  } | null>(null);
+  const loading = recap?.slug !== raceSlug;
+  const messages = loading ? [] : recap.messages;
+  const summary = loading ? null : recap.summary;
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
 
-    setLoading(true);
     trackEvent("RaceRecap", "View", raceName);
 
+    let active = true;
     fetch(`/api/race-recap?race=${encodeURIComponent(raceSlug)}`)
       .then((res) => res.json())
       .then((data) => {
-        setMessages(data.messages ?? []);
-        setSummary(data.summary ?? null);
+        if (!active) return;
+        setRecap({
+          slug: raceSlug,
+          messages: data.messages ?? [],
+          summary: data.summary ?? null,
+        });
       })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (active) setRecap({ slug: raceSlug, messages: [], summary: null });
+      });
+    return () => {
+      active = false;
+    };
   }, [open, raceSlug, raceName]);
 
   return (
@@ -207,7 +221,7 @@ export function RaceRecapModal({ open, onClose, raceSlug, raceName }: RaceRecapM
                 return msg?.is_fan;
               });
 
-              const renderGallery = (items: MediaItem[], indexOffset: number) => (
+              const renderGallery = (items: MediaItem[]) => (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {items.map((m) => {
                     const globalIndex = allMedia.findIndex((am) => am.id === m.id);
@@ -245,7 +259,7 @@ export function RaceRecapModal({ open, onClose, raceSlug, raceName }: RaceRecapM
                       <h4 className="text-white text-sm font-bold uppercase tracking-widest mb-3">
                         Impressionen
                       </h4>
-                      {renderGallery(teamMedia, 0)}
+                      {renderGallery(teamMedia)}
                     </div>
                   )}
                   {fanMedia.length > 0 && (
@@ -254,7 +268,7 @@ export function RaceRecapModal({ open, onClose, raceSlug, raceName }: RaceRecapM
                         <MaterialIcon name="groups" className="text-base mr-1" filled />
                         Fan-Galerie
                       </h4>
-                      {renderGallery(fanMedia, teamMedia.length)}
+                      {renderGallery(fanMedia)}
                     </div>
                   )}
 

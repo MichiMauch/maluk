@@ -29,7 +29,6 @@ export default async function Image() {
         }}
       >
         {/* Car image */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={carImageSrc}
           alt=""
